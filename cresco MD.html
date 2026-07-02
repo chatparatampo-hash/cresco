@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cresco MD — Diagnóstico Gratuito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0C;
+    --surface:#141417;
+    --surface-2:#1C1C20;
+    --gold:#C9A15A;
+    --gold-bright:#E4C07E;
+    --text:#F3EFE6;
+    --muted:#8F8A83;
+    --border:#26262B;
+    --error:#D9704F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-tap-highlight-color:transparent;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:0 20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    width:100%;
+    max-width:460px;
+    padding:48px 0 64px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:16px;
+    height:1px;
+    background:var(--gold);
+  }
+  .bars{
+    display:flex;
+    align-items:flex-end;
+    gap:5px;
+    height:34px;
+    margin-bottom:22px;
+  }
+  .bars span{
+    display:block;
+    width:6px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    border-radius:2px 2px 0 0;
+    transform-origin:bottom;
+    animation:grow 900ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .bars span:nth-child(1){height:12px; animation-delay:60ms;}
+  .bars span:nth-child(2){height:20px; animation-delay:160ms;}
+  .bars span:nth-child(3){height:16px; animation-delay:260ms;}
+  .bars span:nth-child(4){height:28px; animation-delay:360ms;}
+  .bars span:nth-child(5){height:34px; animation-delay:460ms;}
+  @keyframes grow{
+    from{transform:scaleY(0); opacity:0;}
+    to{transform:scaleY(1); opacity:1;}
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:32px;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  h1 em{
+    color:var(--gold);
+    font-style:normal;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.55;
+    margin-bottom:36px;
+    max-width:42ch;
+  }
+  form{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .field label{
+    display:block;
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+  .field input, .field select{
+    width:100%;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    padding:13px 14px;
+    border-radius:10px;
+    outline:none;
+    transition:border-color 150ms ease;
+    appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238F8A83'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+  }
+  .field input::placeholder{color:#5C5852;}
+  .field input:focus, .field select:focus{
+    border-color:var(--gold);
+  }
+  .field.err input, .field.err select{
+    border-color:var(--error);
+  }
+  .errtext{
+    font-size:12px;
+    color:var(--error);
+    margin-top:6px;
+    display:none;
+  }
+  .field.err .errtext{display:block;}
+  button{
+    margin-top:6px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color:#1A1305;
+    border:none;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:transform 120ms ease, box-shadow 120ms ease;
+  }
+  button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 8px 20px -8px rgba(201,161,90,0.5);
+  }
+  button:active{transform:translateY(0);}
+  .footnote{
+    margin-top:18px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+  .footnote::before{
+    content:'';
+    width:6px; height:6px;
+    border-radius:50%;
+    background:#5CC98A;
+    display:inline-block;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Cresco MD</div>
+  <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <h1>Descubra o que está <em>travando</em> o crescimento da sua marca</h1>
+  <p class="sub">Preencha em 30 segundos e receba um diagnóstico gratuito da sua presença digital.</p>
+
+  <form id="diagForm" novalidate>
+    <div class="field" data-field="nome">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" placeholder="Seu nome">
+      <div class="errtext">Preencha seu nome.</div>
+    </div>
+
+    <div class="field" data-field="insta">
+      <label for="insta">@ do seu Instagram</label>
+      <input id="insta" type="text" placeholder="@suamarca">
+      <div class="errtext">Informe seu @ do Instagram.</div>
+    </div>
+
+    <div class="field" data-field="nicho">
+      <label for="nicho">Segmento</label>
+      <select id="nicho">
+        <option value="" disabled selected>Selecione</option>
+        <option>Estética e beleza</option>
+        <option>Saúde e clínicas</option>
+        <option>Barbearia</option>
+        <option>Lanchonete</option>
+        <option>Moda e varejo</option>
+        <option>Serviços locais</option>
+        <option>E-commerce</option>
+        <option>Outro</option>
+      </select>
+      <div class="errtext">Selecione um segmento.</div>
+    </div>
+
+    <button type="submit">Quero meu diagnóstico gratuito</button>
+  </form>
+
+  <div class="footnote">Sem compromisso · Resposta em até 24h no WhatsApp</div>
+</div>
+
+<script>
+  // Coloque aqui os 3 números de WhatsApp para onde as mensagens serão enviadas.
+  // Formato: DDI (55 para Brasil) + DDD + número, só dígitos, sem espaços, sem "+".
+  // Exemplo: "5519999999999" = +55 19 99999-9999
+  const WHATSAPP_NUMBERS = [
+    "5519999850067", // João
+    "5519993159522", // Andre
+    "5519995284583"  // Guilherme
+  ];
+
+  const form = document.getElementById('diagForm');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nome = document.getElementById('nome');
+    const insta = document.getElementById('insta');
+    const nicho = document.getElementById('nicho');
+
+    let valid = true;
+    [ [nome, nome.value.trim().length > 1],
+      [insta, insta.value.trim().length > 1],
+      [nicho, nicho.value.trim().length > 0]
+    ].forEach(([el, ok]) => {
+      const wrapper = el.closest('.field');
+      if(!ok){ wrapper.classList.add('err'); valid = false; }
+      else{ wrapper.classList.remove('err'); }
+    });
+
+    if(!valid) return;
+
+    const msg = `Olá! Quero meu diagnóstico gratuito 🚀\n\n`
+      + `Nome: ${nome.value.trim()}\n`
+      + `Instagram: ${insta.value.trim()}\n`
+      + `Segmento: ${nicho.value.trim()}`;
+
+    // Escolhe um dos 3 números aleatoriamente para distribuir os leads.
+    const numero = WHATSAPP_NUMBERS[Math.floor(Math.random() * WHATSAPP_NUMBERS.length)];
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+    window.location.href = url;
+  });
+</script>
+</body>
+</html>
